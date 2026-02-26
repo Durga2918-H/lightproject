@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Lighting Catalog - Modern Living Room</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"></script>
+    <script src="data/products.js"></script>
+</head>
+<body>
+    <div id="upload-btn" class="upload-toggle">📷</div>
+    
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Upload Product Image</h2>
+            <div class="upload-area" id="dropzone">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <p>Drag & drop or click to upload</p>
+                <p class="small">Supports: JPG, PNG, WEBP</p>
+            </div>
+            <div class="preview-area" id="preview" style="display: none;">
+                <img id="preview-img" src="" alt="Preview">
+                <button id="identify-btn" class="primary-btn">Identify Product</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Identifying product...</p>
+    </div>
+
+    <div id="product-panel" class="product-panel" style="display: none;">
+        <button class="close-panel" onclick="closeProductPanel()">✕</button>
+        <div id="product-details"></div>
+        <div id="similar-products"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
